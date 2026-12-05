@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://larihoman-source.github.io/namayak/sitemap.xml
