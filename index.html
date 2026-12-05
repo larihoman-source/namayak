@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نمایک | دنیای ماکت‌ها</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--ink:#17243a;--muted:#718096;--cream:#f7f5ef;--orange:#f28b50;--teal:#4eaaa0;--blue:#6b83c5;--line:#e8e5dc}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Vazirmatn',Tahoma,sans-serif}
+header{max-width:1180px;margin:auto;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{font-size:25px;font-weight:800;letter-spacing:-1px}.brand span{color:var(--orange)}
+.search{display:flex;align-items:center;gap:10px;background:white;border:1px solid var(--line);border-radius:16px;padding:12px 16px;width:min(330px,42vw);box-shadow:0 6px 20px #24324a08}
+.search input{border:0;outline:0;font:inherit;width:100%;background:transparent;font-size:14px}
+.menu{border:0;background:var(--ink);color:white;width:48px;height:46px;border-radius:15px;font-size:24px;cursor:pointer}
+main{max-width:1180px;margin:auto;padding:8px 28px 70px}
+.hero{position:relative;overflow:hidden;border-radius:30px;min-height:290px;padding:48px 54px;background:linear-gradient(115deg,#20324c,#304e68 62%,#3c7778);color:white;display:flex;align-items:center;box-shadow:0 18px 45px #1c344022}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff24;border-radius:50%;width:340px;height:340px;left:8%;top:-120px}
+.hero:after{width:230px;height:230px;left:19%;top:20px}
+.hero-content{position:relative;z-index:1;max-width:560px}
+.eyebrow{color:#ffd2ac;font-size:13px;font-weight:600;letter-spacing:1px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.35;margin:12px 0}
+.hero p{color:#dce7ed;line-height:2;margin:0 0 22px;max-width:480px}
+.hero a{display:inline-block;text-decoration:none;background:var(--orange);color:#18263b;padding:12px 22px;border-radius:13px;font-weight:700}
+.hero-art{position:absolute;left:7%;bottom:0;width:310px;height:230px;opacity:.95}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:48px 0 20px}
+.section-head h2{font-size:25px;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.pill{background:#fff1e8;color:#b85f32;border-radius:30px;padding:8px 14px;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:white;border:1px solid var(--line);border-radius:23px;overflow:hidden;cursor:pointer;transition:.25s;box-shadow:0 8px 22px #24324a08}
+.card:hover{transform:translateY(-7px);box-shadow:0 18px 34px #24324a16}
+.thumb{height:205px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.thumb.house{background:linear-gradient(140deg,#f6d9bd,#f8eee0)}.thumb.city{background:linear-gradient(140deg,#d4e5e3,#edf3ed)}.thumb.art{background:linear-gradient(140deg,#d9def3,#f1e9f4)}
+.thumb svg{width:78%;height:88%;filter:drop-shadow(0 13px 10px #26334a25)}
+.card-body{padding:18px 20px 20px}.tag{font-size:11px;color:#b86c43;background:#fff2e9;padding:5px 10px;border-radius:20px}
+.card h3{margin:13px 0 5px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.9}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:17px;color:#52647a;font-size:12px;font-weight:600}
+.arrow{width:30px;height:30px;border-radius:50%;background:#f3f5f6;display:grid;place-items:center;font-size:17px}
+footer{margin-top:58px;padding:25px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.overlay{position:fixed;inset:0;background:#101b2bcc;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
+.overlay.show{display:flex}.dialog{background:white;border-radius:25px;max-width:620px;width:100%;padding:28px;position:relative;max-height:90vh;overflow:auto}
+.close{position:absolute;left:18px;top:15px;border:0;background:#f0f2f4;border-radius:50%;width:38px;height:38px;font-size:22px;cursor:pointer}
+.dialog h2{margin:8px 0}.dialog p{line-height:2;color:#64748b}.dialog .detail-art{height:170px;border-radius:17px;margin:18px 0;display:grid;place-items:center;background:#f5e6d9;font-size:60px}
+.menu-panel{position:fixed;top:0;right:0;height:100%;width:min(310px,85vw);background:white;z-index:8;padding:30px;box-shadow:-15px 0 40px #17243a22;transform:translateX(110%);transition:.25s}
+.menu-panel.open{transform:translateX(0)}.menu-panel button{display:block;width:100%;text-align:right;padding:15px;border:0;border-bottom:1px solid var(--line);background:white;font:inherit;cursor:pointer}
+.no-results{display:none;text-align:center;padding:30px;color:var(--muted);grid-column:1/-1}
+@media(max-width:760px){header{padding:18px;flex-wrap:wrap}main{padding:8px 18px 45px}.search{order:3;width:100%}.hero{padding:35px 27px;min-height:310px}.hero-art{opacity:.22;left:-30px}.cards{grid-template-columns:1fr}.thumb{height:220px}.section-head{align-items:start;gap:10px;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">نمای<span>ک</span></div>
+  <label class="search"><span>⌕</span><input id="search" placeholder="جست‌وجوی ماکت‌ها..." aria-label="جست‌وجو"></label>
+  <button class="menu" id="menuBtn" aria-label="باز کردن منو">☰</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">به دنیای جزئیات خوش آمدید</div>
+      <h1>دنیاهای کوچک،<br>ایده‌های بزرگ</h1>
+      <p>اینجا جایی برای دیدن ماکت‌های خلاقانه، آشنایی با روش ساخت آن‌ها و کشف هنر ساختن در مقیاس کوچک است.</p>
+      <a href="#gallery">تماشای ماکت‌ها</a>
+    </div>
+    <svg class="hero-art" viewBox="0 0 320 230" aria-hidden="true">
+      <path d="M25 205 L160 115 L295 205" fill="none" stroke="#d7e8e6" stroke-width="3" opacity=".6"/>
+      <path d="M62 205V125l75-48 75 48v80" fill="#e9b88f" stroke="#fff" stroke-width="3"/>
+      <path d="M62 125l75 45 75-45M137 170v35" fill="none" stroke="#fff" stroke-width="3"/>
+      <path d="M100 112V55l38-25 38 25v57" fill="#f3d9bd" stroke="#fff" stroke-width="3"/>
+      <path d="M100 55l38 25 38-25M138 80v65" fill="none" stroke="#fff" stroke-width="3"/>
+      <rect x="113" y="139" width="17" height="28" fill="#496d78"/><rect x="148" y="139" width="17" height="28" fill="#496d78"/>
+      <circle cx="255" cy="68" r="20" fill="#f6b77e" opacity=".9"/>
+    </svg>
+  </section>
+  <section id="gallery">
+    <div class="section-head"><div><h2>گوشه‌ای از دنیای ماکت‌ها</h2><p>برای دیدن جزئیات هر اثر، روی کارت آن کلیک کنید.</p></div><span class="pill">گالری منتخب</span></div>
+    <div class="cards" id="cards">
+      <article class="card" data-title="ماکت خانه مدرن" data-desc="یک نمونه از ماکت معماری مسکونی با فرم ساده، پنجره‌های بزرگ و محوطه‌سازی ظریف. در این بخش می‌توانی درباره ایده، مقیاس، متریال و مراحل ساخت این ماکت توضیح بدهی." data-icon="🏡">
+        <div class="thumb house"><svg viewBox="0 0 260 190"><path d="M28 105L128 35l103 70v65H28z" fill="#fffaf2" stroke="#8c6954" stroke-width="3"/><path d="M17 105L128 25l116 80" fill="none" stroke="#9c674b" stroke-width="8" stroke-linejoin="round"/><path d="M48 112h52v58H48zM119 112h83v58h-83z" fill="#9fc4c5" stroke="#fff" stroke-width="4"/><path d="M145 112v58M119 140h83" stroke="#fff" stroke-width="3"/><path d="M15 174h230" stroke="#78917e" stroke-width="5"/><circle cx="218" cy="151" r="12" fill="#79a17b"/><circle cx="24" cy="151" r="13" fill="#79a17b"/></svg></div>
+        <div class="card-body"><span class="tag">معماری</span><h3>ماکت خانه مدرن</h3><p>نمایی از یک خانه کوچک با طراحی امروزی و جزئیات ظریف.</p><div class="card-foot"><span>مشاهده جزئیات</span><span class="arrow">←</span></div></div>
+      </article>
+      <article class="card" data-title="ماکت شهر کوچک" data-desc="ترکیبی از ساختمان‌ها و فضای شهری در یک قاب کوچک. این قسمت برای معرفی ایده طراحی، چیدمان ساختمان‌ها، مقیاس و روش ساخت ماکت شهری است." data-icon="🏙️">
+        <div class="thumb city"><svg viewBox="0 0 260 190"><path d="M22 170V85h48v85M78 170V48h58v122M144 170V73h43v97M195 170V28h43v142" fill="#f8f6ec" stroke="#668b88" stroke-width="3"/><path d="M31 98h12v15H31zm22 0h12v15H53zm-22 28h12v15H31zm22 0h12v15H53zM91 65h13v17H91zm27 0h13v17h-13zM91 96h13v17H91zm27 0h13v17h-13zM155 88h12v17h-12zm0 28h12v17h-12zM206 45h11v17h-11zm19 0h8v17h-8zm-19 29h11v17h-11zm19 0h8v17h-8z" fill="#91bfc0"/><path d="M10 171h240" stroke="#6b8c7d" stroke-width="5"/><circle cx="28" cy="157" r="10" fill="#82a98b"/><circle cx="185" cy="155" r="11" fill="#82a98b"/></svg></div>
+        <div class="card-body"><span class="tag">شهرسازی</span><h3>ماکت شهر کوچک</h3><p>ساختمان‌ها و خیابان‌ها در کنار هم، در مقیاسی کوچک.</p><div class="card-foot"><span>مشاهده جزئیات</span><span class="arrow">←</span></div></div>
+      </article>
+      <article class="card" data-title="ماکت تزئینی" data-desc="یک اثر دکوراتیو برای نمایش در خانه یا محل کار. در توضیحات کامل می‌توان جنس مواد، شیوه پرداخت، ابعاد و ایده پشت اثر را معرفی کرد." data-icon="✨">
+        <div class="thumb art"><svg viewBox="0 0 260 190"><ellipse cx="130" cy="158" rx="93" ry="17" fill="#b7a9c7"/><path d="M62 145L88 85l35 24 31-63 49 99z" fill="#fff8f1" stroke="#82769b" stroke-width="3"/><path d="M88 85l21-35 22 28-8 31z" fill="#e6a77d"/><path d="M154 46l15-22 16 22-9 99h-31z" fill="#91aaa9"/><circle cx="205" cy="65" r="19" fill="#e8b47d"/><path d="M45 145h170" stroke="#82769b" stroke-width="4"/></svg></div>
+        <div class="card-body"><span class="tag">هنری و دکوراتیو</span><h3>ماکت تزئینی</h3><p>آثاری کوچک برای افزودن حال‌وهوای هنری به فضا.</p><div class="card-foot"><span>مشاهده جزئیات</span><span class="arrow">←</span></div></div>
+      </article>
+      <div class="no-results" id="empty">موردی با این عبارت پیدا نشد.</div>
+    </div>
+  </section>
+  <footer><span>نمایک — نمایش، یادگیری و الهام از دنیای ماکت‌ها</span><span>ساخته‌شده با علاقه به جزئیات ✦</span></footer>
+</main>
+<div class="overlay" id="overlay"><div class="dialog"><button class="close" id="close" aria-label="بستن">×</button><span class="tag">معرفی ماکت</span><div class="detail-art" id="detailIcon">🏡</div><h2 id="detailTitle"></h2><p id="detailDesc"></p><p><b>اطلاعات بیشتر:</b> در نسخه بعدی می‌توانیم عکس‌های واقعی، ابعاد، ابزارها و مراحل ساخت این ماکت را به این قسمت اضافه کنیم.</p></div></div>
+<aside class="menu-panel" id="menuPanel"><div class="brand">نمای<span>ک</span></div><button onclick="goTo('gallery')">گالری ماکت‌ها</button><button onclick="alert('بخش آموزش را در مرحله بعد اضافه می‌کنیم.')">آموزش ساخت ماکت</button><button onclick="alert('بخش درباره ما را در مرحله بعد اضافه می‌کنیم.')">درباره ما</button><button onclick="alert('راه‌های ارتباطی را در مرحله بعد اضافه می‌کنیم.')">تماس با ما</button></aside>
+<script>
+const cards=[...document.querySelectorAll('.card')],overlay=document.getElementById('overlay');
+cards.forEach(card=>card.addEventListener('click',()=>{document.getElementById('detailTitle').textContent=card.dataset.title;document.getElementById('detailDesc').textContent=card.dataset.desc;document.getElementById('detailIcon').textContent=card.dataset.icon;overlay.classList.add('show')}));
+document.getElementById('close').onclick=()=>overlay.classList.remove('show');
+overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.classList.remove('show')});
+document.getElementById('search').addEventListener('input',e=>{let q=e.target.value.trim().toLowerCase(),shown=0;cards.forEach(c=>{let ok=c.dataset.title.toLowerCase().includes(q)||c.innerText.toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)shown++});document.getElementById('empty').style.display=shown?'none':'block'});
+const panel=document.getElementById('menuPanel');document.getElementById('menuBtn').onclick=()=>panel.classList.toggle('open');
+function goTo(id){panel.classList.remove('open');document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){overlay.classList.remove('show');panel.classList.remove('open')}});
+</script>
+</body></html>
